@@ -1,0 +1,835 @@
+💰 MoneyMap AI
+Personal Finance & Side-Hustle Coach
+Complete Product Blueprint — Features · Requirements · Implementation Plan
+Document Version
+1.0 — Initial Release
+Target Platforms
+iOS 16+ · Android 10+
+Primary Audience
+Gen Z & Millennials (18–38)
+AI Core
+Claude claude-sonnet-4-20250514 (Anthropic)
+Table of Contents
+1. Vision & Market Positioning
+1.1 The Problem
+Nearly 50% of Gen Z and millennials report feeling financially insecure (Deloitte 2024 Gen Z & Millennial Survey). Existing finance apps are either powerful but complex (Mint, YNAB) or simple but shallow. None combine spending intelligence, debt coaching, savings gamification, and income generation in a single AI-first surface tailored to how young adults actually live and work — gig income, subscription overload, irregular pay, and side projects.
+1.2 The Solution
+MoneyMap AI is a mobile-first personal finance coach powered by a large language model. It does not just visualise money — it converses about it. The AI agent surfaces context-aware, plainspoken next steps ("You spent $340 on DoorDash last month — want me to set a $200 cap and move the difference to your emergency fund every Sunday?") and turns passive tracking into active behaviour change through challenges, streaks, and social wins.
+1.3 Unique Value Proposition
+Competitor
+What They Do
+MoneyMap Advantage
+Mint / PocketGuard
+Charts & budgets
+AI coaching + income side
+YNAB
+Zero-based budgeting
+Lower learning curve, Gen Z UX
+Robinhood / Acorns
+Investing
+Full money lifecycle + hustle
+ChatGPT / Claude
+Generic AI chat
+Finance-specific, bank-connected
+Honeydue / Copilot
+Couples / manual
+AI-native, side income layer
+2. Complete Feature Definition
+2.1 Onboarding & Profile Setup
+2.1.1 Conversational Onboarding Flow
+Rather than form-filling, users complete onboarding through a short AI conversation (3–5 minutes). The AI asks warm, non-judgmental questions to establish financial baseline, goals, and risk tolerance.
+Welcome screen with animated logo, value proposition headline, and social proof ticker
+Step 1 — Identity: Name, age bracket, employment type (salaried / hourly / freelance / multiple)
+Step 2 — Money Personality Quiz: 5 scenario-based questions that classify users as Saver, Spender, Avoider, or Optimizer — influences AI tone and nudge frequency
+Step 3 — Connect Accounts: Plaid-powered bank/card linking with OAuth; manual CSV upload fallback
+Step 4 — Debt Snapshot: Credit cards, student loans, car loans, BNPL — balance + APR
+Step 5 — Goals: Up to 3 goals chosen from preset list or custom (Emergency Fund, Pay Off Card X, Vacation, Side-Hustle Launch, Buy a Car)
+Step 6 — Income Streams: Primary income frequency (weekly/bi-weekly/monthly), any side income sources
+Biometric / PIN lock setup before first dashboard reveal
+Onboarding progress bar; users can skip and complete later — partial profiles are fully functional
+2.1.2 Financial Health Score
+Immediately post-onboarding, MoneyMap calculates a personalised Financial Health Score (0–850, styled like a credit score for familiarity). Score is updated weekly.
+Components: Savings Rate (25%), Debt-to-Income Ratio (25%), Subscription Efficiency (15%), Net Worth Trend (20%), Emergency Fund Coverage (15%)
+Score shown with contextual badge: Critical / Building / Steady / Thriving / Excellent
+AI narrative: "Your score is 410 — Building. Your biggest drag is $1,200 in unused subscriptions. Here's a 3-step plan to reach 500 in 60 days."
+2.2 Smart Spending Tracker
+2.2.1 Transaction Feed
+Real-time sync via Plaid (banking) + Finicity (fallback)
+AI auto-categorises every transaction (95%+ accuracy target) across 30 categories
+Category icons, merchant logos, and spend amounts in a scrollable card feed
+Manual transaction entry with AI-assisted categorisation suggestion
+Swipe left/right to flag "Regret Buy" or "Worth It" — trains personal spending model
+Merchant-level spend history: tap any merchant to see total spend, frequency, trend
+Receipt OCR: photograph receipts to log cash transactions
+Split transaction tool: one transaction split across multiple categories (e.g. Target — 60% groceries, 40% household)
+2.2.2 AI Spend Analysis & Nudges
+This is the AI engine's primary touchpoint. Every Sunday evening, the AI generates a personalised weekly debrief.
+Weekly Debrief: "You spent $780 last week — $140 over your soft limit. Food delivery was $210, up 35% from your average. Want to set a $150 cap and get a Sunday reminder?"
+Real-time alerts: configurable push notifications when approaching category limits
+Anomaly detection: flags unusual charges (possible fraud, forgotten subscriptions, price hikes)
+Contextual nudges: "It's Friday at 7 PM — last 4 Fridays you spent $90+ on food. Set a no-spend Friday this week?"
+No-Spend Day / Weekend challenges surfaced proactively by AI
+Pattern recognition: "You consistently overspend on the 1st–3rd of each month. Want me to delay those impulse purchases with a 24-hour review queue?"
+2.2.3 Budget Builder
+AI-suggested budgets based on income, past spending, and stated goals
+Flexible budget modes: Envelope (zero-based), Percentage (50/30/20), Goal-First (savings extracted first), or AI-Dynamic (adjusts monthly based on patterns)
+Visual budget rings on dashboard — fills like a fuel gauge
+Rollover toggle: unused budget carries to next month or sweeps to savings
+Shared budget view for couples (link two accounts)
+2.3 Subscription Manager
+2.3.1 Detection & Inventory
+Automatic detection of recurring charges with pattern recognition (detects even irregular billing cycles)
+Categorised dashboard: Streaming, Software, Fitness, News, Gaming, Food, Other
+Annual cost projection: "$3,204/year across 22 subscriptions"
+Cost-per-use metric: integrates with Apple Screen Time / Android Digital Wellbeing for app usage data to calculate $/hour of use
+Dormant detection: "You haven't used Duolingo in 47 days but paid $9.99 last week"
+2.3.2 AI Subscription Coach
+Pause Recommendation: "Pause Hulu for 2 months → save $35.98 → fund 40% of your concert ticket goal"
+Downgrade Recommendation: "Switch Netflix Premium to Standard → save $6/month → $72/year"
+Cancel Flow: in-app guided cancel steps including deep links to cancel pages where available
+Negotiation Script: AI generates a word-for-word retention offer request script for cable / internet / phone providers
+Better Deal Alerts: "A better bundle exists — Disney+/Hulu/ESPN bundle saves you $8.50 vs buying separately"
+Renewal Reminders: 7-day and 1-day warnings before annual renewals
+2.4 Savings Goals Engine
+2.4.1 Goal Creation & Tracking
+Unlimited goals with custom names, emoji, target amount, and target date
+AI recommends realistic timelines: "At your current savings rate, you'll hit $2,000 in 6.5 months. Want to shorten to 5 months by pausing 3 subscriptions?"
+Visual progress: filled jar animation, milestone markers at 25%, 50%, 75%, 100%
+Goal linking: AI can automatically sweep funds to goal when specific conditions are met (e.g. "move $50 every Friday if I don't exceed my food budget this week")
+Round-up savings: round every purchase to nearest $1, $2, or $5 — difference swept to chosen goal
+Windfall capture: "You just received $1,200 — want to allocate $300 to your emergency fund, $600 to your car fund, and keep $300 flexible?"
+2.4.2 Automated Saving Rules
+If-This-Then-That (IFTTT) style rules: "Every payday, move 10% to Emergency Fund"
+No-Spend Day bonus: "$5 automatically added to Vacation Fund for every no-spend day"
+Weather-based: "Rainy Saturday = movie night = $30 saved from going out"
+Streak reward: Complete 7-day streak → AI unlocks a bonus challenge worth extra savings
+2.5 Debt Payoff Planner
+2.5.1 Debt Dashboard
+All debts visible in one place: credit cards, student loans, personal loans, BNPL, car loans
+Per-debt card: balance, APR, minimum payment, payoff date (at minimums vs. accelerated)
+Total interest cost visualisation: "At minimums, you'll pay $4,320 in interest over 4 years"
+Debt-to-income ratio gauge
+2.5.2 AI Payoff Strategies
+Avalanche Method: AI identifies highest-APR debt and builds automated attack plan
+Snowball Method: smallest balance first for psychological momentum
+Hybrid Method: AI dynamically recommends based on user's money personality type
+Payoff comparison chart: "Avalanche saves you $870 vs Snowball but Snowball gets you debt-free 2 months faster psychologically"
+Extra payment simulator: slider to add $25/$50/$100/custom to see payoff date change in real time
+Balance transfer advisor: "Transfer $3,400 to a 0% APR card — here are your top 3 options based on your credit score range"
+Interest savings counter: live ticker showing how much interest has been avoided since using the planner
+2.6 Income & Side-Hustle Tracker
+2.6.1 Income Dashboard
+Multi-stream income logging: salary, freelance, gig, passive, gifts, tax refunds
+Income calendar: visualises when each income stream pays out to aid cash flow planning
+Income trend chart: 12-month view, month-over-month delta
+Tax withholding estimator for freelance income (US-based, expandable to CA/UK/AU)
+Quarterly estimated tax reminder and calculator
+2.6.2 AI Side-Hustle Coach
+This is MoneyMap's most differentiated feature. The AI analyses skills, available time, and local demand to surface actionable micro-gig opportunities.
+Skill Scanner: user inputs skills (writing, design, coding, tutoring, music, driving, etc.) and the AI matches to paid micro-gig categories
+Time Slot Analysis: "You have 6 free hours on weekends based on your calendar and spending patterns. Here are 3 ways to earn $80–$200 with those hours"
+Gig Platform Recommender: matched suggestions from Fiverr, Upwork, TaskRabbit, Rover, Etsy, Teachable, Substack, etc. with earning potential ranges
+Income Gap Filler: "You're $340 short of your goal this month. Here are 2 gigs you could complete in 4 hours to bridge that gap"
+Side-Hustle P&L: log hours + income for each hustle; AI calculates effective hourly rate and advises on scaling or pivoting
+Micro-Gig Ideas Engine: AI generates hyper-specific, actionable ideas — not generic advice ("Offer Notion template setup for small business owners on Fiverr — market rate $45–$95 per project")
+Launch Checklist: when user commits to a hustle, AI generates a customised 7-step launch plan
+2.7 MoneyMap AI Coach (Conversational Layer)
+2.7.1 Chat Interface
+Full-screen chat with persistent conversation history per topic thread
+Suggested prompt chips: "How am I doing this month?", "Help me save $500 faster", "What should I cut?", "How do I start freelancing?"
+Voice input (speech-to-text) for hands-free coaching while commuting
+AI has full access to user's financial data (with explicit consent) to give context-aware answers
+Memory across sessions: "Last month you mentioned wanting to save for a MacBook — you're now 62% there"
+Tone adaptation: matches user's money personality (encouraging for Avoiders, data-driven for Optimizers)
+2.7.2 Proactive AI Actions
+The AI can suggest and, with one-tap approval, execute financial micro-actions directly:
+"Move $50 to Emergency Fund now" — [Approve] button triggers instant transfer (via Plaid ACH)
+"Pause Netflix for 1 month" — [Get Cancel Link] button
+"Add a $200 food budget cap" — [Set Limit] button
+"Log $120 freelance income" — [Log It] button
+"Start 7-day no-spend challenge" — [Accept Challenge] button
+2.8 Goals, Challenges & Gamification
+2.8.1 Streak System
+Daily streak: log at least 1 transaction or review AI tip = streak maintained
+No-Spend streak: consecutive no-spend days tracked with escalating rewards
+Budget streak: stay under budget 7 days = unlock AI Premium Analysis for free
+Savings streak: hit savings target 4 weeks in a row = "Saver of the Month" badge
+Streak protection: 1 free freeze per month (like Duolingo) — prevents burnout
+2.8.2 Challenge Library
+30-Day No-Subscriptions Audit Challenge
+$500 Emergency Fund Sprint (30 days)
+No-Spend Weekend (48 hours, AI suggests free activities nearby)
+Side Hustle Launch Sprint (7 days to first paid gig)
+Debt Avalanche 90-Day Challenge
+Coffee Cut Challenge: replace 10 café visits with home brew = save $X
+AI Custom Challenges: generated based on user's specific patterns
+2.8.3 Badges & Levels
+Level
+Title
+XP Required
+Unlocks
+1
+Money Seedling 🌱
+0
+Core features
+2
+Budget Curious 📊
+200
+Challenge Library
+3
+Debt Fighter ⚔️
+600
+Side Hustle Coach
+4
+Savings Builder 🏗️
+1,200
+AI Custom Challenges
+5
+Hustle Architect 🏆
+2,500
+Premium AI Analysis
+6
+Financial Freedom ✨
+5,000
+Investor Readiness Mode
+2.8.4 Shareable Wins
+Auto-generated share cards: "I just paid off $2,400 in debt with MoneyMap AI 🎉" — Instagram/TikTok story format (1080×1920) with custom animations
+Milestone notifications: "You've saved $1,000! Share your win?"
+Anonymous Community Feed (opt-in): see anonymised wins from other users — motivational social proof
+Friend Referral Challenges: invite a friend → both get a 30-day streak freeze and exclusive badge
+2.9 Main Dashboard & Navigation
+2.9.1 Dashboard Modules (Configurable)
+Financial Health Score widget (top of screen, tappable)
+Net Cash Flow card: income vs. spend this month, delta vs. last month
+Active Goals progress bars (up to 3 visible, scrollable)
+AI Insight of the Day: one actionable coaching tip with one-tap action button
+Active Challenges & Streaks mini-cards
+Subscription cost this month vs. last month
+Upcoming bills calendar strip (next 7 days)
+Recent transactions feed (last 5)
+2.9.2 Navigation Structure
+Bottom Nav (5 tabs): Home · Spending · Goals · Hustle · Coach
+Top-right avatar → Settings, Profile, Premium upgrade
+Quick-Add FAB (+): log transaction, add income, start challenge, set goal
+Global Search: find any transaction, goal, or AI coaching topic
+3. Complete Requirements (Android & iOS)
+3.1 Functional Requirements
+FR-01 — Authentication & Security
+Email/password registration with email verification
+Social sign-in: Google (OAuth 2.0), Apple Sign In (mandatory for iOS App Store)
+Biometric authentication: Face ID (iOS), Touch ID, Android Fingerprint, Android Face Unlock
+PIN fallback (4–6 digit numeric)
+Session management: auto-lock after 5 minutes of inactivity (configurable)
+JWT access tokens (15-min expiry) + refresh tokens (30-day sliding window)
+Device management: view and revoke active sessions
+Two-factor authentication (TOTP / SMS) for account-level actions (bank linking, data export)
+FR-02 — Bank & Account Integration
+Plaid Link SDK integration: supports 12,000+ US financial institutions
+Read-only access scopes only (no write unless ACH transfer feature enabled)
+OAuth-based bank connections (Chase, Bank of America, Wells Fargo use OAuth not credentials)
+Manual account entry: name, type, balance, currency
+Multi-currency support: display in user's preferred currency with live FX rates
+Connection health indicator: shows last sync time, alerts on stale data
+Sync frequency: background refresh every 4 hours; on-demand pull-to-refresh
+Plaid webhook handling for real-time transaction events
+FR-03 — Transaction Management
+Ingest, store, and display transactions from all connected accounts
+AI auto-categorisation on ingestion (30 categories, expandable)
+User override: re-categorise, rename, note, tag, flag any transaction
+Merchant deduplication: normalise messy bank names ("AMZN*XYZ" → "Amazon")
+Recurring transaction detection: auto-tag as subscription or recurring bill
+Transaction search: full-text, date range, amount range, category filter
+Bulk categorisation: select multiple → assign category
+Transaction export: CSV and PDF with date range picker
+FR-04 — AI Engine
+LLM integration via Anthropic Claude API (claude-sonnet-4-20250514)
+System prompt engineering: AI has read-only structured access to user's financial snapshot
+Context window management: relevant financial data injected per request, not full history
+Streaming responses: AI reply streams token-by-token for perceived speed
+Tool use / function calling: AI can trigger in-app actions (set budget, start challenge, log transaction)
+Conversation persistence: threads stored per topic (Budgeting, Debt, Side Hustle, Goals)
+Rate limiting: 20 AI messages/day on free tier; unlimited on premium
+Content moderation: filter harmful financial advice (guaranteed returns claims, illegal activity)
+AI disclaimer: "This is AI coaching, not regulated financial advice" shown on first use
+FR-05 — Notifications & Alerts
+Push notifications: Firebase Cloud Messaging (Android), APNs (iOS)
+In-app notification centre with read/unread states
+Notification categories (user-configurable): Budget Alerts, Streak Reminders, AI Tips, Bill Warnings, Goal Milestones, Subscription Renewals
+Smart delivery: ML-based optimal send time per user (not 9 AM for everyone)
+Do Not Disturb: honour system-level DND; configurable quiet hours in app
+Deep link routing: every notification deep-links to relevant screen
+3.2 Non-Functional Requirements
+NFR-01 — Performance
+Metric
+Target
+Measurement Method
+App cold start
+< 2.5 seconds
+Perfetto / Instruments
+Dashboard load
+< 1.5 seconds
+API latency P95
+AI first token
+< 1.5 seconds
+Time-to-first-byte
+Transaction sync
+< 3 seconds
+Plaid webhook P95
+Offline mode
+Read-only full access
+Manual QA
+API uptime SLA
+99.9% monthly
+UptimeRobot
+Frame rate
+60 fps animations
+Flipper / Xcode
+NFR-02 — Security & Privacy
+Data encryption at rest: AES-256 (database + local SQLite cache)
+Data encryption in transit: TLS 1.3 minimum
+Bank credentials never stored by MoneyMap (Plaid handles credential vault)
+PII data minimisation: only financial data necessary for features is stored
+GDPR compliance: right to access, right to delete, data portability export
+CCPA compliance: California privacy rights dashboard
+SOC 2 Type II certification target within 12 months of launch
+Penetration testing: annual third-party + quarterly automated scanning
+Certificate pinning on all API calls to prevent MITM attacks
+Jailbreak / root detection: warn user, restrict sensitive features on compromised devices
+App Transport Security (ATS) enforced on iOS
+Android Network Security Config enforced
+NFR-03 — Accessibility (WCAG 2.1 AA)
+Dynamic Type / font scaling support (iOS) and font size accessibility (Android)
+VoiceOver (iOS) and TalkBack (Android) fully navigable
+Minimum touch target: 44×44 pt (iOS) / 48×48 dp (Android)
+Colour contrast ratio ≥ 4.5:1 for all text
+Colour-blind safe palette: no red/green-only indicators; use icons + text
+Reduced motion mode: respect prefers-reduced-motion; no forced animations
+Screen reader labels on all interactive elements
+NFR-04 — Localisation & Internationalisation
+Launch languages: English (US), English (UK), French (CA), Spanish (US)
+RTL layout support architecture (ready for Arabic/Hebrew in v2)
+Currency formatting per locale (NumberFormat API)
+Date/time formatting per locale
+Strings externalised to .strings (iOS) / strings.xml (Android) from day one
+3.3 Platform-Specific Requirements
+iOS Requirements
+Minimum deployment target: iOS 16.0
+Swift 5.9+ / SwiftUI primary UI framework; UIKit for complex custom components
+Xcode 16+ build toolchain
+App Store Review Guidelines compliance: 4.2 (minimum functionality), 5.1.1 (data collection), 3.1.1 (in-app purchases)
+Apple Sign In (mandatory when other social logins are offered — ASC guideline)
+Privacy manifest (PrivacyInfo.xcprivacy) declaring all API usage reasons
+Face ID usage description in Info.plist
+Local authentication framework for biometrics
+Background App Refresh for Plaid sync (BGTaskScheduler)
+Push notification entitlements + APNs certificate management
+App Clips (future): financial health score quick-check without full install
+Widgets (WidgetKit): Home Screen widget showing daily spend vs. budget
+Siri Shortcuts: "Hey Siri, how much did I spend this week?"
+StoreKit 2 for in-app purchases (premium subscription)
+Keychain Services for secure token storage (never UserDefaults)
+CoreData for local persistence with CloudKit sync (optional)
+iOS Dark Mode full support
+Universal link support for deep linking from web/email
+Android Requirements
+Minimum SDK: API 29 (Android 10)
+Target SDK: API 35 (Android 15)
+Language: Kotlin 2.0+ with Jetpack Compose (Material Design 3)
+Android Gradle Plugin 8.x
+Play Store policies compliance: Financial Apps policy, User Data policy
+Play Billing Library 7.x for in-app subscriptions
+BiometricPrompt API for fingerprint/face auth
+WorkManager for background sync tasks (Plaid polling)
+Firebase Cloud Messaging for push notifications
+Android Keystore System for secure key storage
+EncryptedSharedPreferences for sensitive local data
+Room database for local transaction cache
+Glance API for Android home screen widgets
+Android App Bundle (.aab) format for Play Store submission
+ProGuard / R8 code obfuscation and minification
+Play Integrity API for device integrity checks
+Adaptive icons supporting all Android launcher formats
+Edge-to-edge display support with WindowInsets handling
+Per-app language preferences (Android 13+)
+3.4 Backend & Infrastructure Requirements
+3.4.1 API Architecture
+RESTful API (primary) + WebSocket (AI streaming, real-time notifications)
+GraphQL endpoint (Phase 2) for flexible client data fetching
+API versioning: URL-based (/v1/, /v2/)
+Rate limiting: per-user, per-endpoint, with 429 responses and Retry-After headers
+API Gateway: Kong or AWS API Gateway for auth, rate limiting, logging
+OpenAPI 3.0 spec maintained and published for internal use
+3.4.2 Core Services
+Service
+Responsibility
+Technology
+Auth Service
+Registration, login, token management
+Node.js + Supabase Auth
+Transaction Service
+Ingest, categorise, store transactions
+Python + FastAPI
+AI Coach Service
+Prompt engineering, Claude API proxy, history
+Node.js + Anthropic SDK
+Plaid Service
+Bank linking, webhook processing, sync
+Node.js + Plaid SDK
+Notification Service
+Push, in-app, smart scheduling
+Node.js + FCM/APNs
+Scoring Service
+Financial Health Score computation
+Python
+Gamification Service
+XP, badges, streaks, challenges
+Node.js
+Analytics Service
+Spend insights, trend computation
+Python + Pandas
+3.4.3 Data Storage
+Primary DB: PostgreSQL 16 (Supabase managed) — user data, transactions, goals, accounts
+Cache layer: Redis (Upstash) — sessions, rate limiting, AI context cache, dashboard snapshots
+Object storage: AWS S3 / Cloudflare R2 — receipt images, profile photos, export files
+Search: PostgreSQL full-text search (Phase 1); Elasticsearch (Phase 2 at scale)
+Analytics warehouse: ClickHouse or BigQuery for aggregate reporting
+Backup policy: daily automated PostgreSQL backups, 30-day retention, cross-region
+3.4.4 DevOps & Deployment
+Cloud provider: AWS (primary) with Cloudflare CDN + DDoS protection
+Container orchestration: Kubernetes (EKS) for API services
+CI/CD: GitHub Actions — lint → test → build → deploy pipeline
+Infrastructure as Code: Terraform for all cloud resources
+Environments: Development → Staging → Production (blue/green deployment)
+Secrets management: AWS Secrets Manager / HashiCorp Vault
+Monitoring: Datadog (APM, logs, metrics) + Sentry (error tracking)
+Log retention: 90 days hot, 1 year cold (S3 Glacier)
+iOS: Fastlane + TestFlight for beta distribution; App Store Connect API for releases
+Android: Fastlane + Firebase App Distribution for beta; Play Console API for releases
+4. Implementation Plan
+4.1 Team Structure
+Role
+Headcount
+Key Responsibilities
+Product Manager
+1
+Roadmap, stakeholder alignment, sprint planning
+iOS Engineer
+2
+SwiftUI app, Plaid iOS SDK, WidgetKit, StoreKit
+Android Engineer
+2
+Jetpack Compose, WorkManager, Play Billing
+Backend Engineer
+2
+API services, Plaid integration, data pipeline
+AI/ML Engineer
+1
+Prompt engineering, categorisation model, scoring
+UI/UX Designer
+1
+Design system, prototypes, usability testing
+QA Engineer
+1
+Test plans, automated test suite, release sign-off
+Security Consultant
+0.5 FTE
+Pen testing, compliance advisory
+4.2 Technology Stack Summary
+Layer
+Choice
+Rationale
+iOS
+Swift / SwiftUI
+Native performance, Apple ecosystem integration
+Android
+Kotlin / Jetpack Compose
+Modern declarative UI, Material 3 compliance
+Backend
+Node.js + Python (FastAPI)
+Node for I/O; Python for ML/analytics
+AI
+Anthropic Claude API
+Best-in-class reasoning, function calling, safety
+Auth
+Supabase Auth + JWT
+Managed, row-level security, social OAuth
+Database
+PostgreSQL (Supabase)
+Relational, managed, RLS, real-time subscriptions
+Banking
+Plaid + Finicity
+Best coverage + fallback for smaller institutions
+Payments
+Stripe + StoreKit 2 + Play Billing
+Platform-compliant subscription management
+Push
+FCM + APNs (via Firebase)
+Cross-platform unified push infrastructure
+Charts
+Swift Charts (iOS) / Vico (Android)
+Native performance, accessibility support
+State Mgmt
+TCA (iOS) / Compose ViewModel
+Predictable unidirectional state flow
+Analytics
+Mixpanel + Amplitude
+Product analytics + A/B testing
+4.3 Phased Roadmap
+Phase 0 — Pre-Development (Weeks 1–4)
+GOAL
+Foundation in place before a single line of product code is written.
+Design System creation: colour tokens, typography scale, component library in Figma
+High-fidelity prototypes for all 5 core screens (Dashboard, Spending, Goals, Hustle, Coach)
+Usability testing: 10 target users on prototypes — iterate before build
+Backend architecture design: ERD, API contract (OpenAPI spec), service boundaries defined
+Plaid sandbox integration proof-of-concept — validate bank linking flow end-to-end
+Anthropic API proof-of-concept: financial coaching prompt engineering — validate AI quality
+Security architecture review: data flow diagrams, threat model, compliance checklist
+Repo setup: monorepo (Turborepo), branch strategy (GitFlow), CI pipeline skeleton
+Legal: Privacy Policy, Terms of Service, financial disclaimer with legal counsel
+Plaid production application submitted (3–6 week approval process — start NOW)
+Phase 1 — MVP Core (Weeks 5–16 / ~3 months)
+GOAL
+A shippable, TestFlight/Firebase-ready build with the core financial tracking loop.
+Sprint 1–2 (Weeks 5–8): Authentication & Data Foundation
+User auth (email + Google + Apple Sign In) — iOS and Android
+Onboarding conversational flow (steps 1–4)
+Plaid Link integration (bank account linking)
+Transaction ingestion pipeline (Plaid webhook → DB → client)
+Basic AI categorisation pipeline (Claude API for categorisation)
+Local SQLite caching for offline read access
+Sprint 3–4 (Weeks 9–12): Core Finance Features
+Transaction feed with categories, search, filter, manual override
+Budget Builder (AI-suggested + manual modes)
+Savings Goals (create, track, manual contribute)
+Subscription detection and inventory
+Financial Health Score v1 (3 of 5 components)
+Basic dashboard with 5 core widgets
+Sprint 5–6 (Weeks 13–16): AI Coach v1 & Gamification
+MoneyMap AI chat interface with financial context injection
+5 core proactive AI actions (budget cap, subscription pause, savings sweep)
+Streak system (daily check-in, no-spend day)
+3 starter challenges (No-Spend Weekend, $500 Sprint, Subscription Audit)
+Push notification system (budget alerts, streak reminders)
+TestFlight beta (iOS) + Firebase App Distribution beta (Android) — 200 beta testers
+Phase 2 — Feature Complete (Weeks 17–28 / Months 4–7)
+GOAL
+All features complete. App Store and Play Store submission ready.
+Sprint 7–8 (Weeks 17–20): Debt, Income & Side Hustle
+Debt payoff dashboard + Avalanche/Snowball planner
+Income streams dashboard + tax estimator
+Side Hustle Coach: skill scanner, gig recommender, P&L tracker
+Side Hustle Launch Checklist (AI-generated, per-hustle)
+Sprint 9–10 (Weeks 21–24): Gamification & Social
+Full badge system (20 badges, 6 levels)
+Complete challenge library (10 challenges)
+Shareable win cards (dynamic image generation)
+Referral system + friend challenge flow
+Community feed v1 (anonymous, opt-in)
+Sprint 11–12 (Weeks 25–28): Polish, Premium & Compliance
+Premium subscription: StoreKit 2 (iOS) + Play Billing (Android) + Stripe (web)
+Accessibility audit: full VoiceOver + TalkBack pass
+iOS Widgets (WidgetKit) — Daily spend + Goal progress
+Android Widgets (Glance API) — same
+Localisation: French (CA) + Spanish (US)
+Security pen test + fix cycle
+GDPR/CCPA compliance audit
+Performance profiling: cold start, frame rate, memory (fix all P0/P1 issues)
+Phase 3 — Launch (Weeks 29–32 / Month 8)
+GOAL
+Public launch on App Store and Google Play.
+App Store submission: screenshots (6.7", 6.1", iPad), metadata, review notes, privacy labels
+Play Store submission: feature graphic, screenshots, content rating, data safety form
+Press kit: app demo video, founder story, Deloitte stat narrative, media one-pager
+Launch marketing: TikTok / Instagram Reels campaign ("I let AI fix my finances for 30 days")
+Product Hunt launch (coordinate for Tuesday — historically highest upvotes)
+Beta user conversion campaign: personal outreach to all 200 beta testers
+Monitoring war room: 48-hour post-launch on-call rotation, Datadog dashboards live
+Week 1 KPI review: D1/D7 retention, crash rate, AI usage rate, bank connection rate
+Phase 4 — Growth & Scale (Months 9–18)
+GOAL
+Reach product-market fit signal (40%+ "very disappointed" score on Sean Ellis test).
+v1.1: Investment readiness mode (brokerage account view, simple portfolio tracking)
+v1.2: Couples mode (shared budgets, split expenses, joint goals)
+v1.3: Tax season assistant (freelance income organiser, deduction finder)
+v1.4: International expansion — UK (Open Banking / TrueLayer), Canada
+v2.0: AI-to-AI automation — MoneyMap takes approved micro-actions autonomously (scheduled sweeps, auto-pause subscriptions, auto-apply extra debt payments on payday)
+Enterprise / B2B2C: white-label licensing to credit unions, HR benefits platforms, neobanks
+4.4 Sprint Velocity & Milestones
+Week
+Phase
+Milestone
+Success Criteria
+4
+Pre-Dev
+Architecture Complete
+ERD signed off, API contracts frozen, Plaid sandbox working
+8
+MVP
+Auth + Bank Link Live
+User can sign up, link bank, see transactions in feed
+12
+MVP
+Core Finance Loop
+Budget, goals, subscriptions all functional end-to-end
+16
+MVP
+Beta Launch
+200 beta users, 85%+ can complete onboarding unaided
+20
+Full
+Side Hustle Coach Live
+AI recommends ≥3 relevant gigs per user skill profile
+24
+Full
+Gamification Complete
+Badges, streaks, share cards all functional
+28
+Full
+Production Ready
+Pen test passed, 99.9% uptime in staging, WCAG AA compliant
+32
+Launch
+Public Launch
+Live on App Store + Play Store, no P0 bugs
+4.5 Testing Strategy
+Unit Testing
+iOS: XCTest + Swift Testing framework — target 80% coverage on business logic
+Android: JUnit 5 + MockK — target 80% coverage on ViewModels and repositories
+Backend: Jest (Node.js) + pytest — 85% coverage on all service logic
+Integration Testing
+API contract testing: Pact (consumer-driven contract tests between mobile clients and backend)
+Plaid integration: Plaid sandbox environment with scripted test accounts (every bank scenario)
+AI integration: golden test set of 50 financial scenarios with expected output classification
+End-to-End Testing
+iOS: XCUITest + Maestro for critical user flows (onboarding, bank link, goal creation, AI chat)
+Android: Espresso + Maestro — same critical flow coverage
+CI trigger: full E2E suite on every PR to main; smoke suite on every commit
+Performance Testing
+Load testing: k6 scripts for API endpoints — 1,000 concurrent users baseline
+Mobile profiling: Instruments (iOS) + Android Studio Profiler on every release candidate
+AI latency: p50/p95/p99 tracking for all Claude API calls; alert if p95 > 3s
+4.6 Key Risks & Mitigations
+Risk
+Severity
+Mitigation Strategy
+Plaid production approval delayed
+HIGH
+Apply week 1; build with Finicity as parallel fallback; offer manual CSV import as launch fallback
+App Store rejection (financial app)
+HIGH
+Engage Apple Review pre-submission consultation; use correct financial app entitlements; clear AI disclaimer copy
+AI hallucination / bad financial advice
+HIGH
+Strict system prompt guardrails; output validation layer; "not regulated advice" disclaimer on all AI output; human review queue for flagged responses
+Data breach / PII exposure
+CRITICAL
+SOC2 prep from day 1; pen testing before launch; bug bounty program; cyber insurance; incident response playbook
+Low bank connection rate (users distrust Plaid)
+MED
+Trust signals in onboarding (Plaid brand, read-only message, security explainer); manual entry always available
+Claude API cost overrun at scale
+MED
+Token budgeting per user tier; aggressive context compression; cache common AI insights; free tier rate limits
+Low D7 retention
+MED
+Gamification + streaks built into MVP; weekly AI debrief as primary re-engagement; push notification A/B testing from week 1
+4.7 Budget Estimate
+NOTE
+Estimates assume a lean startup structure with mix of senior and mid-level talent. Excludes equity. Cloud costs are production estimates at launch scale (~10k MAU).
+Cost Category
+Monthly (USD)
+Notes
+Engineering team (7 FTE equiv.)
+$84,000
+Blended rate ~$12k/FTE/month
+Design + QA (2 FTE)
+$20,000
+Including contractor overhead
+AWS infrastructure
+$2,500
+EKS, RDS, S3, CloudFront (launch scale)
+Plaid (per linked item)
+$2,000
+Estimate: 1,000 items at $2/month
+Anthropic API
+$3,000
+~500k tokens/day at $3/MTok (Sonnet)
+Supabase Pro
+$200
+Managed Postgres + auth
+Firebase / FCM
+$100
+Notifications + crash reporting
+Datadog + Sentry
+$800
+APM, logging, error tracking
+Legal / compliance
+$3,000
+Ongoing counsel, privacy reviews
+Marketing (launch)
+$15,000
+One-time: creative assets, influencer, PR
+TOTAL (development month)
+~$131k
+Burn rate during 8-month build
+Total 8-month build cost
+~$1.05M
+Pre-revenue development budget
+4.8 Monetisation Model
+Free Tier
+Up to 2 linked accounts
+30 transactions per month visible (unlimited stored)
+3 savings goals
+20 AI coach messages per day
+Basic spending charts
+2 active challenges
+Premium — $9.99/month or $79.99/year
+Unlimited linked accounts and transactions
+Unlimited AI coach messages
+Full debt payoff planner
+Side Hustle Coach
+All challenges + custom AI challenges
+Priority transaction sync (real-time webhooks)
+CSV/PDF export
+iOS/Android widgets
+Premium badge + early access to new features
+Future Revenue Streams (Phase 4+)
+Financial product referrals: earn referral fees when users open high-yield savings accounts, balance transfer cards, or refinancing products recommended by AI (fully disclosed)
+B2B2C white-label: licence MoneyMap AI to credit unions, HR platforms, neobanks as an embedded financial wellness tool
+Data insights (anonymised aggregate): sell anonymised spending trend reports to brands and researchers (opt-in, privacy-preserving)
+5. Success Metrics & KPIs
+5.1 North Star Metric
+⭐ NORTH STAR
+"Weekly Active Financially Engaged Users" — users who interact with at least 1 AI coaching action, challenge, or goal update per week.
+5.2 Launch KPIs (Month 1–3)
+Metric
+Target
+Signal
+App Store Rating
+≥ 4.5 ⭐
+Core UX quality
+D1 Retention
+≥ 55%
+Onboarding quality
+D7 Retention
+≥ 35%
+Habit formation
+D30 Retention
+≥ 20%
+Long-term value
+Bank Connection Rate
+≥ 60%
+Trust + data richness
+AI Chat Engagement
+≥ 3 msgs/week/MAU
+AI adoption
+Challenge Start Rate
+≥ 30% of MAU
+Gamification pull
+Free-to-Premium CVR
+≥ 5% by Month 3
+Monetisation health
+NPS Score
+≥ 45
+Word-of-mouth potential
+Appendix A — Design System Tokens
+A.1 Colour Palette
+Token
+Hex
+Usage
+primary-600
+#1A56DB
+CTAs, active nav, headers
+sky-500
+#0EA5E9
+Accent, AI chat, links
+emerald-500
+#10B981
+Savings, positive deltas, goals
+violet-600
+#7C3AED
+Gamification, badges, XP
+amber-500
+#F59E0B
+Warnings, subscriptions, debt
+rose-500
+#F43F5E
+Overspend, alerts, critical
+slate-950
+#0F172A
+Primary text
+slate-100
+#F1F5F9
+Background surfaces
+A.2 Typography Scale
+Token
+iOS (pt)
+Android (sp)
+Usage
+display-xl
+34
+34
+Financial Health Score
+title-1
+28
+28
+Screen titles, card totals
+title-2
+22
+22
+Section headers
+headline
+17
+16
+Card headlines, AI messages
+body
+15
+14
+Transaction feed, body copy
+caption
+12
+12
+Timestamps, metadata
+overline
+11
+11
+Category labels, tags
+Appendix B — Third-Party Services & Licences
+Service
+Category
+Pricing Model
+Contract Needed
+Plaid
+Bank Data
+Per item/month + overage
+YES — enterprise agreement
+Anthropic
+AI / LLM
+Per token (input/output)
+API ToS + DPA
+Stripe
+Payments (web)
+2.9% + 30¢ per txn
+Standard ToS
+Supabase
+DB + Auth
+$25–$600/month
+Pro plan + DPA
+Firebase
+Push + Analytics
+Free tier + Blaze
+Google ToS + DPA
+Datadog
+Monitoring
+$15/host/month
+Annual contract
+Sentry
+Error Tracking
+$26/month (Team)
+Standard ToS
+Mixpanel
+Product Analytics
+Free to 20M events
+Standard ToS + DPA
+End of Document — MoneyMap AI Product Blueprint v1.0

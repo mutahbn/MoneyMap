@@ -1,0 +1,40 @@
+{
+  "name": "moneymap-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MoneyMap AI — Android shell via Capacitor",
+  "scripts": {
+    "backend": "node ./backend/server.js",
+    "backend:dev": "node --watch ./backend/server.js",
+    "sync": "npx cap sync",
+    "www:sync": "node ./scripts/sync-www.js",
+    "render:prep": "node ./scripts/sync-www.js",
+    "open:android": "npx cap open android",
+    "android": "npx cap run android",
+    "expo:start": "npm run start --prefix ./expo-app",
+    "expo:android": "npm run android --prefix ./expo-app",
+    "expo:eas:build:play-internal:first": "cd expo-app && npx eas build --platform android --profile play-internal",
+    "expo:eas:build:play-internal": "cd expo-app && npx eas build --platform android --profile play-internal",
+    "expo:eas:build:play-internal:ci": "cd expo-app && npx eas build --platform android --profile play-internal --non-interactive --no-wait",
+    "expo:eas:submit:play-internal": "cd expo-app && npx eas submit --platform android --profile play-internal",
+    "expo:eas:build:production": "cd expo-app && npx eas build --platform android --profile production",
+    "expo:eas:submit:play-store": "cd expo-app && npx eas submit --platform android --profile play-store",
+    "expo:eas:build:apk": "cd expo-app && npx eas build --platform android --profile preview",
+    "expo:eas:build:firebase": "cd expo-app && npx eas build --platform android --profile firebase-internal",
+    "firebase:distribute:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/firebase-distribute.ps1\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/core": "^7.2.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.2.0"
+  }
+}

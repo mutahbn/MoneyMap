@@ -1,0 +1,35 @@
+# Render Blueprint — https://render.com/docs/infrastructure-as-code
+#
+# Apply: Dashboard → New → Blueprint → connect this repo, or use Render CLI.
+# Before deploy: run `npm run render:prep` so `www/` matches root web files.
+#
+# After first deploy, set EAS secret MONEYMAP_PUBLIC_BACKEND_URL to your Render URL, e.g.
+#   https://moneymap-api.onrender.com
+# (no trailing slash)
+
+version: "1"
+
+services:
+  - type: web
+    name: moneymap-api
+    runtime: docker
+    region: oregon
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set these in the Render Dashboard (Environment) when Blueprint prompts, or after create:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: DB_SSL
+        value: "false"
+      # Optional:
+      # - key: OPENAI_API_KEY
+      #   sync: false
+      # - key: OPENAI_MODEL
+      #   value: gpt-4o-mini

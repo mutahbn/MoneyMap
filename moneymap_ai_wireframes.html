@@ -1,0 +1,452 @@
+
+<h2 class="sr-only">MoneyMap AI — interactive mobile wireframes for all 8 app screens</h2>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.wf-root{font-family:'DM Sans',sans-serif;padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.screen-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:680px}
+.stab{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.stab.active{background:#1A56DB;color:#fff;border-color:#1A56DB}
+.phone-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.phone{width:355px;height:740px;border-radius:40px;border:8px solid var(--color-text-primary);background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative;flex-shrink:0}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:26px;background:var(--color-text-primary);border-radius:0 0 18px 18px;z-index:10}
+.status-bar{display:flex;justify-content:space-between;align-items:center;padding:32px 20px 8px;font-size:11px;font-weight:600;color:var(--color-text-primary);flex-shrink:0}
+.status-icons{display:flex;gap:5px;align-items:center}
+.bat{width:20px;height:10px;border:1.5px solid var(--color-text-primary);border-radius:2px;position:relative}
+.bat::after{content:'';position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:2px;height:5px;background:var(--color-text-primary);border-radius:1px}
+.bat-fill{position:absolute;left:1px;top:1px;bottom:1px;width:65%;background:var(--color-text-primary);border-radius:1px}
+.screen-body{flex:1;overflow-y:auto;padding:0;scrollbar-width:none}
+.screen-body::-webkit-scrollbar{display:none}
+.bnav{display:flex;justify-content:space-around;padding:8px 8px 16px;border-top:1px solid #E2E8F0;flex-shrink:0;background:#fff}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 12px;border-radius:12px}
+.bnav-item.active{background:#EFF6FF}
+.nav-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.nav-label{font-size:9px;font-weight:500;color:#94A3B8}
+.bnav-item.active .nav-label{color:#1A56DB}
+.ph{padding:0 16px}
+.s-header{padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.s-title{font-size:18px;font-weight:600;color:var(--color-text-primary)}
+.s-sub{font-size:12px;color:#64748B;margin-top:1px}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px;margin:0 16px 10px}
+.card-sm{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:10px 12px;margin:0 16px 8px}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;display:inline-block}
+.badge-blue{background:#DBEAFE;color:#1E40AF}
+.badge-green{background:#D1FAE5;color:#065F46}
+.badge-amber{background:#FEF3C7;color:#92400E}
+.badge-red{background:#FEE2E2;color:#991B1B}
+.badge-purple{background:#EDE9FE;color:#5B21B6}
+.score-ring{width:90px;height:90px;border-radius:50%;border:7px solid #1A56DB;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EFF6FF}
+.score-num{font-size:24px;font-weight:700;color:#1A56DB;line-height:1}
+.score-lbl{font-size:9px;color:#64748B;font-weight:500}
+.progress-bar{height:8px;border-radius:4px;background:#E2E8F0;overflow:hidden;margin:6px 0}
+.progress-fill{height:100%;border-radius:4px}
+.tx-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F1F5F9}
+.tx-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tx-name{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.tx-cat{font-size:11px;color:#94A3B8}
+.tx-amt{font-size:13px;font-weight:600;margin-left:auto}
+.tx-neg{color:#EF4444}
+.tx-pos{color:#10B981}
+.ai-card{background:linear-gradient(135deg,#EFF6FF 0%,#F0FDF4 100%);border:1px solid #BFDBFE;border-radius:16px;padding:14px;margin:0 16px 10px;position:relative}
+.ai-card::before{content:'AI';position:absolute;top:10px;right:12px;font-size:9px;font-weight:700;color:#1A56DB;background:#DBEAFE;padding:2px 6px;border-radius:8px}
+.ai-text{font-size:12px;color:#1E3A5F;line-height:1.5}
+.ai-action{margin-top:8px;font-size:11px;font-weight:600;color:#1A56DB;background:#fff;border:1px solid #BFDBFE;padding:5px 12px;border-radius:20px;display:inline-block;cursor:pointer}
+.section-label{font-size:11px;font-weight:600;color:#94A3B8;text-transform:uppercase;letter-spacing:.05em;padding:4px 16px 6px}
+.sub-card{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F1F5F9}
+.sub-logo{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.sub-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sub-detail{font-size:11px;color:#94A3B8}
+.sub-actions{margin-left:auto;display:flex;gap:6px}
+.btn-ghost{font-size:10px;font-weight:600;padding:4px 8px;border-radius:8px;border:1px solid #E2E8F0;background:transparent;cursor:pointer;color:#64748B}
+.btn-danger{font-size:10px;font-weight:600;padding:4px 8px;border-radius:8px;border:1px solid #FCA5A5;background:#FFF1F2;cursor:pointer;color:#EF4444}
+.btn-primary{font-size:11px;font-weight:600;padding:7px 14px;border-radius:10px;border:none;background:#1A56DB;color:#fff;cursor:pointer;width:100%}
+.btn-outline{font-size:11px;font-weight:600;padding:7px 14px;border-radius:10px;border:1.5px solid #1A56DB;background:transparent;color:#1A56DB;cursor:pointer;width:100%}
+.goal-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:12px 14px;margin:0 16px 10px}
+.goal-top{display:flex;justify-content:space-between;align-items:flex-start}
+.goal-emoji{font-size:20px;margin-bottom:6px}
+.goal-name{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.goal-amt{font-size:11px;color:#64748B}
+.goal-pct{font-size:16px;font-weight:700}
+.debt-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px;margin:0 16px 8px}
+.debt-name{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.debt-meta{font-size:11px;color:#94A3B8;margin:2px 0 6px}
+.debt-bal{font-size:20px;font-weight:700;color:#EF4444}
+.strategy-tabs{display:flex;gap:6px;padding:0 16px 8px}
+.strat-tab{font-size:11px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid #E2E8F0;background:transparent;cursor:pointer;color:#64748B}
+.strat-tab.on{background:#1A56DB;color:#fff;border-color:#1A56DB}
+.gig-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px;margin:0 16px 8px;display:flex;gap:10px;align-items:flex-start}
+.gig-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.gig-title{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.gig-detail{font-size:11px;color:#64748B;margin:2px 0 4px;line-height:1.4}
+.earn-badge{font-size:11px;font-weight:600;color:#065F46;background:#D1FAE5;padding:2px 8px;border-radius:8px;display:inline-block}
+.chat-bubble-ai{background:#F1F5F9;border-radius:0 14px 14px 14px;padding:10px 12px;font-size:12px;color:#1E293B;line-height:1.5;max-width:85%;margin:0 16px 8px 16px}
+.chat-bubble-user{background:#1A56DB;border-radius:14px 0 14px 14px;padding:10px 12px;font-size:12px;color:#fff;line-height:1.5;max-width:80%;margin:0 16px 8px auto}
+.chat-action-row{display:flex;gap:6px;padding:0 16px 8px;flex-wrap:wrap}
+.chat-chip{font-size:10px;font-weight:500;padding:5px 10px;border-radius:16px;border:1px solid #BFDBFE;background:#EFF6FF;color:#1E40AF;cursor:pointer}
+.chat-input-row{display:flex;gap:8px;padding:8px 16px;border-top:1px solid #F1F5F9;align-items:center}
+.chat-input{flex:1;height:34px;border-radius:20px;border:1px solid #E2E8F0;padding:0 12px;font-size:12px;background:#F8FAFC;color:var(--color-text-primary)}
+.chat-send{width:34px;height:34px;border-radius:50%;background:#1A56DB;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ob-step{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.ob-step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.ob-active{background:#1A56DB;color:#fff}
+.ob-done{background:#D1FAE5;color:#065F46}
+.ob-todo{background:#F1F5F9;color:#94A3B8}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 10px}
+.kpi-box{background:#F8FAFC;border-radius:12px;padding:10px 12px}
+.kpi-label{font-size:10px;color:#94A3B8;font-weight:500}
+.kpi-value{font-size:17px;font-weight:700;color:var(--color-text-primary);margin-top:2px}
+.streak-row{display:flex;gap:6px;padding:0 16px 10px}
+.streak-day{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+.streak-done{background:#1A56DB;color:#fff}
+.streak-today{background:#DBEAFE;color:#1A56DB;border:2px solid #1A56DB}
+.streak-todo{background:#F1F5F9;color:#CBD5E1}
+.ann-banner{background:#FEF3C7;border-radius:12px;padding:10px 14px;margin:0 16px 10px;border-left:3px solid #F59E0B}
+.ann-title{font-size:12px;font-weight:600;color:#92400E}
+.ann-body{font-size:11px;color:#B45309;margin-top:2px;line-height:1.4}
+.desc-panel{width:280px;flex-shrink:0}
+.desc-title{font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:8px}
+.desc-item{font-size:12px;color:var(--color-text-secondary);padding:6px 0;border-bottom:1px solid var(--color-border-tertiary);line-height:1.5}
+.desc-item:last-child{border-bottom:none}
+.feat-label{font-size:10px;font-weight:600;color:#1A56DB;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.dot{width:6px;height:6px;border-radius:50%;background:#1A56DB;display:inline-block;margin-right:6px;vertical-align:middle}
+</style>
+
+<div class="wf-root">
+  <div class="screen-tabs" id="tabs"></div>
+  <div class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="currentColor" opacity=".4"/><rect x="4" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".6"/><rect x="8" y="1" width="3" height="10" rx="1" fill="currentColor" opacity=".8"/><rect x="12" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+          <div class="bat"><div class="bat-fill"></div></div>
+        </div>
+      </div>
+      <div class="screen-body" id="screen-body"></div>
+      <nav class="bnav" id="bnav"></nav>
+    </div>
+    <div class="desc-panel" id="desc-panel"></div>
+  </div>
+</div>
+
+<script>
+const screens = [
+  {
+    id:'home', label:'Home', navIcon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9"/><path d="M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>`,
+    desc:[
+      {label:'Financial Health Score', text:'620/850 "Steady" — computed from savings rate, D/I ratio, net worth trend, subscription efficiency, emergency fund coverage.'},
+      {label:'AI Insight of the Day', text:'Proactive coaching card. One plainspoken action with a one-tap Approve button that triggers in-app execution.'},
+      {label:'Goal Progress Bars', text:'Up to 3 active goals shown inline. Tap to expand full goal detail. Animated fill on new progress.'},
+      {label:'Streak Calendar', text:'7-day strip showing which days had activity. Blue = completed, outlined = today, gray = missed.'},
+      {label:'Net Cash Flow Card', text:'Income vs. spend for current month. Delta vs. last month. Color-coded green/red indicator.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">Good morning, Alex 👋</div><div class="s-sub">Thursday, 22 April 2025</div></div><div style="width:36px;height:36px;border-radius:50%;background:#DBEAFE;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#1A56DB">A</div></div>
+      <div class="card" style="display:flex;align-items:center;gap:14px">
+        <div class="score-ring"><div class="score-num">620</div><div class="score-lbl">SCORE</div></div>
+        <div style="flex:1">
+          <div style="font-size:12px;color:#64748B;font-weight:500">Financial Health</div>
+          <div style="display:flex;align-items:center;gap:6px;margin:4px 0"><span class="badge badge-blue">Steady</span><span class="badge badge-amber">+12 this week</span></div>
+          <div style="font-size:11px;color:#64748B">Biggest drag: unused subscriptions</div>
+          <div style="font-size:11px;color:#1A56DB;font-weight:600;margin-top:3px;cursor:pointer">See full breakdown →</div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">Income this month</div><div class="kpi-value" style="color:#10B981">$4,200</div></div>
+        <div class="kpi-box"><div class="kpi-label">Spent this month</div><div class="kpi-value" style="color:#EF4444">$2,940</div></div>
+        <div class="kpi-box"><div class="kpi-label">Net cash flow</div><div class="kpi-value">+$1,260</div></div>
+        <div class="kpi-box"><div class="kpi-label">vs last month</div><div class="kpi-value" style="color:#10B981">+$340</div></div>
+      </div>
+      <div class="ai-card"><div style="font-size:11px;font-weight:600;color:#1A56DB;margin-bottom:4px">AI Insight of the Day</div><div class="ai-text">You spent $280 on food delivery last week — 40% over your average. Moving $120 to your Emergency Fund today would put you on track for your 60-day goal.</div><div class="ai-action">Move $120 now →</div></div>
+      <div class="section-label">Active Goals</div>
+      <div class="ph" style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><span style="font-size:12px;font-weight:600">🛡️ Emergency Fund</span><span style="font-size:12px;font-weight:700;color:#1A56DB">67%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:67%;background:#1A56DB"></div></div>
+        <div style="font-size:10px;color:#94A3B8;display:flex;justify-content:space-between"><span>$3,350 saved</span><span>Goal: $5,000</span></div>
+      </div>
+      <div class="ph" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><span style="font-size:12px;font-weight:600">🌴 Bali Trip</span><span style="font-size:12px;font-weight:700;color:#F59E0B">23%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:23%;background:#F59E0B"></div></div>
+        <div style="font-size:10px;color:#94A3B8;display:flex;justify-content:space-between"><span>$690 saved</span><span>Goal: $3,000</span></div>
+      </div>
+      <div class="section-label">This Week's Streak</div>
+      <div class="streak-row">
+        <div><div class="streak-day streak-done" style="margin-bottom:3px">M</div><div style="font-size:8px;text-align:center;color:#94A3B8">+5</div></div>
+        <div><div class="streak-day streak-done" style="margin-bottom:3px">T</div><div style="font-size:8px;text-align:center;color:#94A3B8">+5</div></div>
+        <div><div class="streak-day streak-done" style="margin-bottom:3px">W</div><div style="font-size:8px;text-align:center;color:#94A3B8">+5</div></div>
+        <div><div class="streak-day streak-done" style="margin-bottom:3px">T</div><div style="font-size:8px;text-align:center;color:#94A3B8">+5</div></div>
+        <div><div class="streak-day streak-today" style="margin-bottom:3px">F</div><div style="font-size:8px;text-align:center;color:#1A56DB">now</div></div>
+        <div><div class="streak-day streak-todo" style="margin-bottom:3px">S</div><div style="font-size:8px;text-align:center;color:#CBD5E1">—</div></div>
+        <div><div class="streak-day streak-todo" style="margin-bottom:3px">S</div><div style="font-size:8px;text-align:center;color:#CBD5E1">—</div></div>
+        <div style="margin-left:6px;display:flex;align-items:center"><span class="badge badge-purple">🔥 4-day streak</span></div>
+      </div>
+      <div class="section-label">Recent Transactions</div>
+      <div class="ph">
+        <div class="tx-row"><div class="tx-icon" style="background:#FEF3C7">🍕</div><div><div class="tx-name">Domino's Pizza</div><div class="tx-cat">Food Delivery</div></div><div class="tx-amt tx-neg">−$34.20</div></div>
+        <div class="tx-row"><div class="tx-icon" style="background:#EDE9FE">🎵</div><div><div class="tx-name">Spotify Premium</div><div class="tx-cat">Subscription</div></div><div class="tx-amt tx-neg">−$10.99</div></div>
+        <div class="tx-row"><div class="tx-icon" style="background:#D1FAE5">💸</div><div><div class="tx-name">Freelance — Logo</div><div class="tx-cat">Side Income</div></div><div class="tx-amt tx-pos">+$150.00</div></div>
+      </div>
+    `
+  },
+  {
+    id:'spend', label:'Spending', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+    desc:[
+      {label:'Transaction Feed', text:'Plaid-synced real-time feed. AI auto-categorises every transaction. Swipe right to flag "Worth It" or left for "Regret Buy" — trains personal model.'},
+      {label:'Category Breakdown', text:'Horizontal bar chart of top spend categories this month. Tap to drill into full category transaction list.'},
+      {label:'Budget Progress', text:'Live gauge per category. Turns amber at 80% of budget, red at 100%. One-tap to adjust limits.'},
+      {label:'Anomaly Flag', text:'AI flags unusual charges — price hikes, forgotten subscriptions, potential fraud — with yellow banner.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">Spending</div><div class="s-sub">April 2025 · $2,940 total</div></div><span class="badge badge-amber">↑ $340 vs Mar</span></div>
+      <div class="ann-banner"><div class="ann-title">⚡ AI Notice</div><div class="ann-body">Food delivery up 40% this month ($280). Suggest setting a $200 cap. Tap to review.</div></div>
+      <div class="section-label">By Category</div>
+      <div class="ph">
+        ${[['🏠 Housing','$1,200',85,'#1A56DB'],['🍔 Food & Dining','$580',72,'#F59E0B'],['🚗 Transport','$340',45,'#10B981'],['📺 Subscriptions','$287',95,'#EF4444'],['🛍️ Shopping','$210',55,'#7C3AED'],['💪 Fitness','$89',30,'#0EA5E9']].map(([cat,amt,pct,color])=>`
+        <div style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+            <span style="font-size:12px;font-weight:500">${cat}</span>
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:#64748B">${pct}% of budget</span><span style="font-size:12px;font-weight:600">${amt}</span></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>`).join('')}
+      </div>
+      <div class="section-label">All Transactions</div>
+      <div class="ph">
+        ${[['🏠','Rent — April','Housing','−$1,200','neg','#EFF6FF'],['🍕','Uber Eats','Food Delivery','−$62.40','neg','#FEF9C3'],['⚡','Netflix','Subscription','−$15.99','neg','#FEE2E2'],['☕','Blue Bottle Coffee','Dining','−$7.50','neg','#F8FAFC'],['🚇','Clipper Card','Transport','−$40.00','neg','#F0FDF4'],['💳','Freelance Payment','Income','+$500.00','pos','#F0FDF4']].map(([ic,name,cat,amt,dir,bg])=>`
+        <div class="tx-row"><div class="tx-icon" style="background:${bg}">${ic}</div><div><div class="tx-name">${name}</div><div class="tx-cat">${cat}</div></div><div class="tx-amt tx-${dir}">${amt}</div></div>`).join('')}
+      </div>
+    `
+  },
+  {
+    id:'subs', label:'Subscriptions', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>`,
+    desc:[
+      {label:'Subscription Detection', text:'AI automatically identifies recurring charges from transaction patterns, even irregular cycles. Shows annual projection.'},
+      {label:'Cost-per-Use Score', text:'Integrates with Screen Time (iOS) / Digital Wellbeing (Android) to calculate $/hour of actual app usage.'},
+      {label:'Dormant Alert', text:'Highlights subs not used in 14+ days with a red badge. AI auto-generates pause/cancel recommendation.'},
+      {label:'Negotiation Script', text:'For cable/internet/phone, AI writes a word-for-word retention script to request a lower rate.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">Subscriptions</div><div class="s-sub">22 active · $287.43/mo · $3,449/yr</div></div></div>
+      <div class="ai-card"><div style="font-size:11px;font-weight:600;color:#1A56DB;margin-bottom:4px">AI Subscription Audit</div><div class="ai-text">3 subscriptions flagged as dormant. Pausing them saves <b style="color:#1A56DB">$38.97/month</b> — enough to fund your Bali trip 2 months faster.</div><div class="ai-action">Review all 3 →</div></div>
+      <div class="section-label">Streaming</div>
+      <div class="ph">
+        ${[['#E50914','N','Netflix Premium','$15.99/mo','Active · Used daily','ghost','pause'],['#1DB954','S','Spotify','$10.99/mo','Active · Used daily','ghost','pause'],['#00A8E0','D','Disney+','$7.99/mo','⚠️ Dormant 23 days','danger','cancel'],['#1CE783','H','Hulu + Live','$17.99/mo','Active · 4 hrs/wk','ghost','pause']].map(([bg,initial,name,price,status,btnType,action])=>`
+        <div class="sub-card"><div class="sub-logo" style="background:${bg}">${initial}</div><div><div class="sub-name">${name}</div><div class="sub-detail">${price} · ${status}</div></div><div class="sub-actions"><div class="btn-ghost" style="${btnType==='danger'?'display:none':''}">↓ Pause</div><div class="btn-${btnType}">✕ ${action.charAt(0).toUpperCase()+action.slice(1)}</div></div></div>`).join('')}
+      </div>
+      <div class="section-label">Software & Tools</div>
+      <div class="ph">
+        ${[['#FF6B00','A','Adobe CC','$54.99/mo','Active · Daily use','ghost'],['#6B46C1','N','Notion Pro','$8.00/mo','⚠️ Dormant 31 days','danger'],['#0078D4','M','Microsoft 365','$6.99/mo','Active · Used weekly','ghost']].map(([bg,i,name,price,status,type])=>`
+        <div class="sub-card"><div class="sub-logo" style="background:${bg}">${i}</div><div><div class="sub-name">${name}</div><div class="sub-detail">${price} · ${status}</div></div><div class="sub-actions"><div class="btn-${type}">✕ ${type==='danger'?'Cancel':'Pause'}</div></div></div>`).join('')}
+      </div>
+      <div style="margin:8px 16px">
+        <button class="btn-primary">+ Add subscription manually</button>
+      </div>
+    `
+  },
+  {
+    id:'goals', label:'Goals', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+    desc:[
+      {label:'Goal Cards', text:'Each goal has: emoji/icon, target amount, deadline, progress bar, and AI-calculated time-to-completion at current pace.'},
+      {label:'Smart Save Rules', text:'IFTTT-style automation. "Every payday, move 10%" or "Every no-spend day → $5 to Vacation Fund". Rules run automatically.'},
+      {label:'Round-Up Savings', text:'Every purchase rounded up to nearest $1/$2/$5 — the difference swept to your chosen goal automatically.'},
+      {label:'Windfall Capture', text:'When a large deposit is detected, AI suggests an allocation split instantly with one-tap approval.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">Goals</div><div class="s-sub">3 active · $50 saved this week</div></div><div style="width:28px;height:28px;border-radius:50%;background:#DBEAFE;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">+</div></div>
+      <div class="goal-card">
+        <div class="goal-top"><div><div class="goal-emoji">🛡️</div><div class="goal-name">Emergency Fund</div><div class="goal-amt">$3,350 of $5,000 · 42 days left</div></div><div class="goal-pct" style="color:#1A56DB">67%</div></div>
+        <div class="progress-bar" style="margin:8px 0"><div class="progress-fill" style="width:67%;background:#1A56DB"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748B"><span>At pace: on track</span><span>+$150 this week</span></div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top"><div><div class="goal-emoji">🌴</div><div class="goal-name">Bali Trip</div><div class="goal-amt">$690 of $3,000 · Dec 2025</div></div><div class="goal-pct" style="color:#F59E0B">23%</div></div>
+        <div class="progress-bar" style="margin:8px 0"><div class="progress-fill" style="width:23%;background:#F59E0B"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:#EF4444">⚠️ 2 months behind pace</span><span style="color:#1A56DB;cursor:pointer;font-weight:500">AI Fix →</span></div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top"><div><div class="goal-emoji">💻</div><div class="goal-name">MacBook Pro</div><div class="goal-amt">$2,850 of $3,200 · Almost there!</div></div><div class="goal-pct" style="color:#10B981">89%</div></div>
+        <div class="progress-bar" style="margin:8px 0"><div class="progress-fill" style="width:89%;background:#10B981"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748B"><span>$350 remaining</span><span>~2 weeks</span></div>
+      </div>
+      <div class="section-label">Smart Save Rules</div>
+      <div class="ph">
+        ${[['Payday sweep','Every payday → 10% to Emergency Fund','Active','#D1FAE5','#065F46'],['No-spend bonus','Every no-spend day → $5 to Bali Trip','Active','#D1FAE5','#065F46'],['Round-ups','Round each transaction to $1 → Emergency Fund','Paused','#FEE2E2','#991B1B']].map(([name,rule,status,bg,tc])=>`
+        <div style="background:${bg};border-radius:10px;padding:9px 12px;margin-bottom:6px"><div style="font-size:12px;font-weight:600;color:${tc};margin-bottom:2px">${name} · <span style="font-weight:400">${status}</span></div><div style="font-size:11px;color:#4B5563">${rule}</div></div>`).join('')}
+      </div>
+      <div style="margin:6px 16px"><button class="btn-outline">+ Add saving rule</button></div>
+    `
+  },
+  {
+    id:'debt', label:'Debt', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>`,
+    desc:[
+      {label:'Debt Dashboard', text:'All debts in one view: credit cards, student loans, car loans, BNPL. Balance, APR, minimum payment, and payoff date.'},
+      {label:'Strategy Selector', text:'Toggle between Avalanche (highest APR first), Snowball (smallest balance first), and Hybrid. Live comparison of total interest paid.'},
+      {label:'Extra Payment Slider', text:'Drag a slider from $0–$500/month to see how payoff date and total interest change in real time.'},
+      {label:'Interest Savings Counter', text:'Live ticker showing total interest avoided since using the planner.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">Debt Planner</div><div class="s-sub">Total debt: $18,420 · 3 accounts</div></div></div>
+      <div class="kpi-grid" style="margin-bottom:0">
+        <div class="kpi-box"><div class="kpi-label">Min. payments/mo</div><div class="kpi-value">$485</div></div>
+        <div class="kpi-box"><div class="kpi-label">Interest saved so far</div><div class="kpi-value" style="color:#10B981">$1,240</div></div>
+      </div>
+      <div class="section-label" style="margin-top:8px">Strategy</div>
+      <div class="strategy-tabs">
+        <div class="strat-tab on">⚡ Avalanche</div>
+        <div class="strat-tab">🏔 Snowball</div>
+        <div class="strat-tab">🤖 AI Hybrid</div>
+      </div>
+      <div class="ai-card" style="margin-top:0"><div class="ai-text"><b style="color:#1A56DB">Avalanche</b> saves you $2,840 in interest vs Snowball. Debt-free by March 2027 (+6 months faster). Attack Chase Sapphire first (22.9% APR).</div></div>
+      <div class="debt-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="debt-name">Chase Sapphire</div><div class="debt-meta">Credit Card · 22.9% APR · Min $120/mo</div><div class="debt-bal">$6,800</div></div><span class="badge badge-red">Target #1</span></div>
+        <div class="progress-bar" style="margin:8px 0 4px"><div class="progress-fill" style="width:72%;background:#EF4444"></div></div>
+        <div style="font-size:10px;color:#94A3B8">Payoff: Aug 2026 at +$200 extra/mo</div>
+      </div>
+      <div class="debt-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="debt-name">Student Loan</div><div class="debt-meta">Federal · 5.0% APR · Min $280/mo</div><div class="debt-bal">$9,200</div></div><span class="badge badge-amber">Target #2</span></div>
+        <div class="progress-bar" style="margin:8px 0 4px"><div class="progress-fill" style="width:38%;background:#F59E0B"></div></div>
+        <div style="font-size:10px;color:#94A3B8">Payoff: Oct 2028 at minimum</div>
+      </div>
+      <div class="debt-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="debt-name">Car Loan — Honda</div><div class="debt-meta">Auto · 6.4% APR · Min $85/mo</div><div class="debt-bal">$2,420</div></div><span class="badge badge-blue">Target #3</span></div>
+        <div class="progress-bar" style="margin:8px 0 4px"><div class="progress-fill" style="width:70%;background:#1A56DB"></div></div>
+        <div style="font-size:10px;color:#94A3B8">Payoff: Jan 2026</div>
+      </div>
+      <div class="ph" style="margin-top:4px">
+        <div style="font-size:11px;font-weight:600;color:#334155;margin-bottom:6px">Extra monthly payment: <span style="color:#1A56DB">$200</span></div>
+        <input type="range" min="0" max="500" value="200" style="width:100%" id="extra-slider">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-top:3px"><span>$0</span><span>$500/mo</span></div>
+      </div>
+    `
+  },
+  {
+    id:'hustle', label:'Hustle', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+    desc:[
+      {label:'Skill Scanner', text:'User enters their skills; AI matches to paid micro-gig categories with realistic earning ranges from current market data.'},
+      {label:'Time Slot Analysis', text:'AI analyses spending patterns and calendar gaps to identify available hours, then maps specific gigs to those time slots.'},
+      {label:'Income Gap Filler', text:'When monthly income is below goal, AI shows exactly which gigs could bridge the shortfall in available hours.'},
+      {label:'Side Hustle P&L', text:'Log hours + income per hustle. AI calculates effective hourly rate and recommends scale vs. pivot decisions.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">Side Hustle</div><div class="s-sub">$650 earned this month · 3 streams</div></div></div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">This month</div><div class="kpi-value" style="color:#10B981">$650</div></div>
+        <div class="kpi-box"><div class="kpi-label">Best effective rate</div><div class="kpi-value">$52/hr</div></div>
+        <div class="kpi-box"><div class="kpi-label">Hours worked</div><div class="kpi-value">18 hrs</div></div>
+        <div class="kpi-box"><div class="kpi-label">Income gap</div><div class="kpi-value" style="color:#EF4444">$340</div></div>
+      </div>
+      <div class="ai-card"><div style="font-size:11px;font-weight:600;color:#1A56DB;margin-bottom:4px">AI Gap Filler</div><div class="ai-text">You're $340 short of your monthly goal. Here are 2 gigs you could complete in under 5 hours this weekend:</div></div>
+      <div class="section-label">AI Gig Recommendations</div>
+      <div class="gig-card"><div class="gig-icon" style="background:#EDE9FE">🎨</div><div style="flex:1"><div class="gig-title">Notion Template Designer</div><div class="gig-detail">Set up productivity templates for small business owners. Market rate $45–$95/project. You have the skills.</div><div style="display:flex;gap:6px;align-items:center"><span class="earn-badge">$45–95/project</span><span style="font-size:10px;color:#94A3B8">~2 hrs each</span></div></div></div>
+      <div class="gig-card"><div class="gig-icon" style="background:#FEF3C7">✍️</div><div style="flex:1"><div class="gig-title">UX Copy & Microcopy</div><div class="gig-detail">Write app UI copy for early-stage startups on Contra or Toptal. Short engagements, high demand.</div><div style="display:flex;gap:6px;align-items:center"><span class="earn-badge">$60–120/hr</span><span style="font-size:10px;color:#94A3B8">Remote</span></div></div></div>
+      <div class="gig-card"><div class="gig-icon" style="background:#D1FAE5">📸</div><div style="flex:1"><div class="gig-title">Product Photography</div><div class="gig-detail">Local Etsy sellers need product shots. $150–$300 per half-day session in your area.</div><div style="display:flex;gap:6px;align-items:center"><span class="earn-badge">$150–300/session</span><span style="font-size:10px;color:#94A3B8">Local</span></div></div></div>
+      <div class="section-label">Active Hustles — P&L</div>
+      <div class="ph">
+        ${[['Logo Design','Fiverr','$350','8 hrs','$43.75/hr','green'],['Content Writing','Upwork','$200','6 hrs','$33.33/hr','amber'],['Tutoring — Maths','In-person','$100','4 hrs','$25/hr','blue']].map(([name,platform,earned,hours,rate,color])=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F1F5F9">
+          <div><div style="font-size:12px;font-weight:500">${name}</div><div style="font-size:11px;color:#94A3B8">${platform} · ${hours}</div></div>
+          <div style="text-align:right"><div style="font-size:13px;font-weight:600;color:#10B981">${earned}</div><div class="badge badge-${color}" style="font-size:9px">${rate}</div></div>
+        </div>`).join('')}
+      </div>
+    `
+  },
+  {
+    id:'coach', label:'Coach', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+    desc:[
+      {label:'Full Chat Interface', text:'Persistent conversation threads per topic: Budgeting, Debt, Side Hustle, Goals. AI has full access to your financial data with consent.'},
+      {label:'Proactive Actions', text:'AI can surface one-tap approved actions mid-conversation: set limits, log income, transfer savings, start a challenge.'},
+      {label:'Suggested Chips', text:'Contextual prompt chips surface based on recent activity — no need to know what to ask.'},
+      {label:'Voice Input', text:'Tap microphone for speech-to-text input. Useful hands-free while commuting.'},
+    ],
+    render:()=>`
+      <div class="s-header"><div><div class="s-title">AI Coach</div><div class="s-sub">MoneyMap · Always available</div></div><div style="width:8px;height:8px;border-radius:50%;background:#10B981;margin-top:4px"></div></div>
+      <div style="background:#F8FAFC;margin:0 16px 10px;border-radius:12px;padding:8px 12px">
+        <div style="font-size:10px;color:#94A3B8;font-weight:500;margin-bottom:6px">Recent Topics</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${['Budgeting','Debt Plan','Side Hustle','Goals'].map(t=>`<span style="font-size:10px;padding:3px 8px;background:#fff;border:1px solid #E2E8F0;border-radius:8px;color:#334155;cursor:pointer">${t}</span>`).join('')}</div>
+      </div>
+      <div style="font-size:10px;color:#94A3B8;text-align:center;padding:4px 0 8px">Today</div>
+      <div class="chat-bubble-ai"><b>Hey Alex!</b> I noticed you're $340 behind on your Bali fund. Based on your schedule, there are two side gigs you could do this weekend to close the gap. Want me to walk you through them? 🌴</div>
+      <div style="display:flex;justify-content:flex-end"><div class="chat-bubble-user">Yes! What are the options?</div></div>
+      <div class="chat-bubble-ai">Two strong fits for your skills:<br><br><b>1. Notion template setup</b> — $65–95/project, ~2 hrs. Fiverr has high demand right now.<br><br><b>2. UX microcopy</b> — $80/hr, async. Contra has 4 open briefs matching your profile.<br><br>Either one this weekend closes your gap. Which sounds more interesting?</div>
+      <div style="padding:0 16px 8px;display:flex;gap:8px">
+        <div style="flex:1;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:9px 10px;text-align:center;cursor:pointer"><div style="font-size:11px;font-weight:600;color:#1A56DB">Notion Templates</div><div style="font-size:10px;color:#64748B">Get launch checklist</div></div>
+        <div style="flex:1;background:#F0FDF4;border:1px solid #A7F3D0;border-radius:12px;padding:9px 10px;text-align:center;cursor:pointer"><div style="font-size:11px;font-weight:600;color:#065F46">UX Copy</div><div style="font-size:10px;color:#64748B">See open briefs</div></div>
+      </div>
+      <div class="section-label">Suggested for you</div>
+      <div class="chat-action-row">
+        <div class="chat-chip">How am I doing this month?</div>
+        <div class="chat-chip">What should I cut?</div>
+        <div class="chat-chip">Help me save $500 faster</div>
+        <div class="chat-chip">Debt payoff plan</div>
+      </div>
+      <div class="chat-input-row">
+        <div class="chat-input" style="display:flex;align-items:center;color:#94A3B8;font-size:12px">Ask your coach anything…</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="cursor:pointer;flex-shrink:0"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+        <div class="chat-send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      </div>
+    `
+  },
+  {
+    id:'onboard', label:'Onboarding', navIcon:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>`,
+    desc:[
+      {label:'Conversational Flow', text:'3–5 minute onboarding via AI-guided chat — not forms. Warm, non-judgmental tone. Users can skip and complete later.'},
+      {label:'Money Personality Quiz', text:'5 scenario-based questions classify users as Saver, Spender, Avoider, or Optimizer. Influences AI coaching tone for the lifetime of the account.'},
+      {label:'Bank Linking', text:'Plaid Link embedded inline. Trust signals shown: read-only access, bank-grade encryption, never see credentials.'},
+      {label:'Initial Score', text:'Immediately after linking, Financial Health Score is computed and revealed with a "wow moment" animation.'},
+    ],
+    render:()=>`
+      <div style="background:linear-gradient(160deg,#EFF6FF 0%,#F0FDF4 100%);padding:28px 20px 20px;text-align:center">
+        <div style="font-size:28px;font-weight:700;color:#0F172A;margin-bottom:4px">💰 MoneyMap</div>
+        <div style="font-size:13px;color:#64748B;line-height:1.5">Your AI-powered money coach.<br>Spend smarter. Save faster. Earn more.</div>
+      </div>
+      <div style="padding:14px 16px 8px">
+        <div style="font-size:13px;font-weight:600;color:#0F172A;margin-bottom:12px">Setup — 4 quick steps</div>
+        ${[['1','Tell us about you','Employment type + income cadence','done'],['2','Connect your bank','Plaid-secured, read-only access','done'],['3','Your money goals','Up to 3 goals to start','active'],['4','Money personality','5 quick scenarios','todo']].map(([num,title,sub,state])=>`
+        <div class="ob-step"><div class="ob-step-num ob-${state}">${state==='done'?'✓':num}</div><div style="flex:1"><div style="font-size:13px;font-weight:500;color:${state==='todo'?'#94A3B8':'#0F172A'}">${title}</div><div style="font-size:11px;color:#94A3B8">${sub}</div></div>${state==='active'?'<div style="font-size:10px;font-weight:600;color:#1A56DB">IN PROGRESS</div>':state==='done'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>':''}</div>`).join('')}
+      </div>
+      <div style="margin:4px 16px 10px;background:#EFF6FF;border-radius:14px;padding:14px">
+        <div style="font-size:12px;font-weight:600;color:#1A56DB;margin-bottom:8px">Step 3 — Set your goals</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          ${[['🛡️','Emergency Fund','selected'],['✈️','Travel Fund',''],['💳','Pay Off Debt','selected'],['🏠','Down Payment',''],['💻','New Laptop','selected'],['🚗','Buy a Car','']].map(([emoji,label,sel])=>`
+          <div style="padding:8px 10px;border-radius:10px;border:${sel?'2px solid #1A56DB':'1px solid #E2E8F0'};background:${sel?'#EFF6FF':'#fff'};cursor:pointer;display:flex;align-items:center;gap:6px"><span style="font-size:14px">${emoji}</span><span style="font-size:11px;font-weight:${sel?'600':'400'};color:${sel?'#1A56DB':'#64748B'}">${label}</span></div>`).join('')}
+        </div>
+      </div>
+      <div style="margin:0 16px"><button class="btn-primary">Continue →</button></div>
+      <div style="margin:8px 16px"><button class="btn-outline">Skip for now</button></div>
+      <div style="text-align:center;font-size:10px;color:#94A3B8;padding:8px 16px">🔒 Bank-grade encryption · Read-only access · Never sold</div>
+    `
+  }
+];
+
+const navTabs = [
+  {id:'home',label:'Home',icon:screens[0].navIcon},
+  {id:'spend',label:'Spend',icon:screens[1].navIcon},
+  {id:'goals',label:'Goals',icon:screens[3].navIcon},
+  {id:'hustle',label:'Hustle',icon:screens[5].navIcon},
+  {id:'coach',label:'Coach',icon:screens[6].navIcon},
+];
+
+let current = 0;
+
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = screens.map((s,i)=>`<div class="stab${i===current?' active':''}" onclick="go(${i})">${s.label}</div>`).join('');
+}
+
+function renderPhone(){
+  document.getElementById('screen-body').innerHTML = screens[current].render();
+  const bnavEl = document.getElementById('bnav');
+  bnavEl.innerHTML = navTabs.map(n=>`<div class="bnav-item${n.id===screens[current].id?' active':''}" onclick="goById('${n.id}')">${n.icon}<div class="nav-label">${n.label}</div></div>`).join('');
+}
+
+function renderDesc(){
+  const s = screens[current];
+  document.getElementById('desc-panel').innerHTML = `<div class="desc-title">${s.label} Screen</div>${s.desc.map(d=>`<div class="desc-item"><div class="feat-label">${d.label}</div>${d.text}</div>`).join('')}`;
+}
+
+function go(i){current=i;renderTabs();renderPhone();renderDesc();document.getElementById('screen-body').scrollTop=0;}
+function goById(id){const i=screens.findIndex(s=>s.id===id);if(i>=0)go(i);}
+
+renderTabs();renderPhone();renderDesc();
+</script>

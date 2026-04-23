@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+.expo
+expo-app/node_modules
+expo-app/android
+expo-app/ios
+expo-app/dist
+android
+backend/.env
+backend/.env.local
+.env
+.env.*
+*.md
+.pgdata

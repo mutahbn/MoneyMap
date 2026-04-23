@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#1a56db" />
+    <meta name="color-scheme" content="light" />
+    <title>MoneyMap AI</title>
+    <link rel="icon" type="image/png" href="./MoneyMap AI.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-head">
+          <img class="brand-logo" src="./MoneyMap AI.png" alt="MoneyMap AI logo" />
+          <div>
+            <h1>MoneyMap AI</h1>
+            <p id="subTitle">AI-powered personal finance coach</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="logoutBtn" type="button" class="btn ghost">Log out</button>
+          <button id="resetBtn" type="button" class="btn ghost">Reset demo</button>
+        </div>
+      </header>
+
+      <section id="appView" class="phone-card"></section>
+
+      <nav id="mainNav" class="bottom-nav"></nav>
+    </main>
+
+    <template id="toastTemplate">
+      <div class="toast"></div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
