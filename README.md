@@ -159,3 +159,7 @@ The Capacitor Android project remains available:
 npm run sync
 npm run open:android
 ```
+
+---
+
+Made with [Cursor](https://cursor.com).
